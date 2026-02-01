@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwiftySave – Fast Emergency First Aid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Emergency bar: always visible -->
+  <aside class="emergency-bar" aria-label="Emergency actions">
+    <a href="tel:911" class="emergency-bar-btn emergency-911">911</a>
+    <a href="tel:1-800-222-1222" class="emergency-bar-btn poison">Poison Control</a>
+    <button type="button" class="emergency-bar-btn location" id="shareLocationBtn">Share location</button>
+  </aside>
+
+  <header class="header">
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="#home" class="logo">
+      <span class="logo-icon">🩹</span>
+      <span class="logo-text">SwiftySave</span>
+    </a>
+    <div class="search-wrap">
+      <label for="searchInput" class="sr-only">Search first aid topics</label>
+      <input type="search" id="searchInput" class="search-input" placeholder="Search symptoms or topics…" autocomplete="off">
+      <button type="button" class="search-btn" id="searchBtn" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <div id="searchResults" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+  </header>
+
+  <nav class="nav-drawer" id="navDrawer" aria-label="Main navigation">
+    <div class="nav-drawer-header">
+      <span class="logo-text">SwiftySave</span>
+      <button type="button" class="nav-close" id="navClose" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="nav-list" id="navList" role="navigation" aria-label="Topic groups"></div>
+  </nav>
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+  <main id="mainContent" class="main">
+    <!-- Home view: topic grid -->
+    <section id="view-home" class="view view-home" aria-labelledby="home-title">
+      <div class="hero">
+        <h1 id="home-title">Your resource for fast, reliable first aid</h1>
+        <p class="hero-sub">Use the search bar or choose a topic below. Stay calm and stay safe.</p>
+      </div>
+      <div class="topic-grid" id="topicGrid"></div>
+      <p class="home-cta">
+        <a href="#rating" class="rating-link">Rate this app & leave feedback</a>
+      </p>
+    </section>
+    <!-- Topic view: filled by JS -->
+    <section id="view-topic" class="view view-topic" hidden aria-live="polite">
+      <div class="topic-back">
+        <a href="#home" class="back-link">← All topics</a>
+      </div>
+      <article id="topicArticle" class="topic-article"></article>
+    </section>
+    <!-- Rating / Feedback view -->
+    <section id="view-rating" class="view view-rating" hidden aria-labelledby="rating-title">
+      <div class="topic-back">
+        <a href="#home" class="back-link">← Back to home</a>
+      </div>
+      <div class="rating-content">
+        <h1 id="rating-title">Rate & feedback</h1>
+        <p class="rating-intro">Your feedback helps us improve SwiftySave.</p>
+        <form id="feedbackForm" class="feedback-form">
+          <label for="feedbackText">Your feedback (optional)</label>
+          <textarea id="feedbackText" name="feedback" rows="4" placeholder="Tell us what you think…"></textarea>
+          <button type="submit" class="feedback-submit">Submit feedback</button>
+        </form>
+        <p id="feedbackThankYou" class="feedback-thank-you" hidden>Thank you for your feedback.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
